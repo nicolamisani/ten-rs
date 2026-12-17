@@ -33,11 +33,12 @@
 .r30296 button:focus-visible, .r30296 a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
 .r30296 a{color:var(--gold-light)}
 .r30296 .hide{display:none!important}
-.r30296 .topbar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+.r30296 .topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
   border-bottom:1px solid var(--gold-dim);padding-bottom:12px;margin-bottom:22px}
-.r30296 .brand{font-size:21px;letter-spacing:.055em;text-transform:uppercase;color:var(--gold-light)}
+.r30296 .brand{font-size:21px;letter-spacing:.055em;text-transform:uppercase;color:var(--gold-light);
+  text-align:center;line-height:1.25}
 .r30296 .brand b{font-weight:normal;color:var(--cream)}
-.r30296 .topbar .spacer{flex:1}
+.r30296 .tb-right{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
 .r30296 .meta{font-size:13px;color:#b9ab93;letter-spacing:.04em}
 .r30296 .ghost{border:1px solid var(--gold-dim);border-radius:999px;padding:5px 14px;
   font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-light)}
@@ -185,17 +186,22 @@
 .r30296 .dealgrid{grid-template-columns:1fr}
 .r30296 .sheet{padding:20px 17px}
 .r30296 .wrap{padding:14px 12px 50px}
-.r30296 .coursemark{margin-top:40px;letter-spacing:.12em}}
+.r30296 .coursemark{margin-top:40px;letter-spacing:.12em}
+.r30296 .topbar{grid-template-columns:1fr;justify-items:center;gap:9px}
+.r30296 .topbar .tb-side:empty{display:none}
+.r30296 .tb-right{justify-content:center}}
 @media (prefers-reduced-motion:reduce){.r30296, .r30296 *{animation:none!important;transition:none!important}}
 .r30296{min-height:100vh}
 </style>
 <div class="r30296"><div class="wrap">
 
   <div class="topbar">
+    <div class="tb-side"></div>
     <div class="brand"><b>The</b> 10 Rs <b>Challenge</b></div>
-    <div class="spacer"></div>
-    <div class="meta" id="tr-meta"></div>
-    <button class="ghost hide" id="tr-btn-ladder-jump">The ladder</button>
+    <div class="tb-side tb-right">
+      <span class="meta" id="tr-meta"></span>
+      <button class="ghost hide" id="tr-btn-ladder-jump">The ladder</button>
+    </div>
   </div>
 
   <!-- START -->
