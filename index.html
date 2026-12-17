@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 10 Rs Challenge</title>
+<style>html,body{margin:0;padding:0;background:#1d1410}</style>
+</head>
+<body>
+<style>
+.r30296{
+  --baize:#0d5c3f; --baize-dark:#072e21; --wood:#1d1410; --wood-light:#2b1e16;
+  --gold:#d4af37; --gold-light:#eccf74; --gold-dim:rgba(212,175,55,.38);
+  --cream:#f7f2e5; --cream-2:#ebe3cf; --ink:#271f16; --ink-soft:#5d5245;
+  --win:#3f9b6d; --lose:#b03a2e;
+  --g1:#c58a3a; --g2:#3f7fa8; --g3:#7a6a9b;
+  --radius:10px;
+}
+.r30296, .r30296 *{box-sizing:border-box}
+.r30296{margin:0;padding:0}
+.r30296{
+  background:var(--wood);
+  background-image:radial-gradient(ellipse at 50% -10%, var(--wood-light), var(--wood) 70%);
+  color:var(--cream); font:16px/1.55 Georgia,'Iowan Old Style','Times New Roman',serif;
+  -webkit-text-size-adjust:100%;
+}
+.r30296 section, .r30296 footer, .r30296 ul, .r30296 li, .r30296 p{border:0;margin:0;padding:0;background:none}
+.r30296 section{display:block}
+.r30296 .wrap{max-width:1080px;margin:0 auto;padding:18px 16px 60px}
+.r30296 h1, .r30296 h2, .r30296 h3{font-weight:normal;margin:0;color:inherit;font-family:inherit}
+.r30296 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.r30296 button:disabled{cursor:not-allowed}
+.r30296 button:focus-visible, .r30296 a:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.r30296 a{color:var(--gold-light)}
+.r30296 .hide{display:none!important}
+.r30296 .topbar{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--gold-dim);padding-bottom:12px;margin-bottom:22px}
+.r30296 .brand{font-size:21px;letter-spacing:.055em;text-transform:uppercase;color:var(--gold-light)}
+.r30296 .brand b{font-weight:normal;color:var(--cream)}
+.r30296 .topbar .spacer{flex:1}
+.r30296 .meta{font-size:13px;color:#b9ab93;letter-spacing:.04em}
+.r30296 .ghost{border:1px solid var(--gold-dim);border-radius:999px;padding:5px 14px;
+  font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-light)}
+.r30296 .ghost:hover{background:rgba(212,175,55,.1)}
+.r30296 .face{background:linear-gradient(170deg,var(--cream),var(--cream-2));color:var(--ink);
+  border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,.42);position:relative}
+.r30296 .face .corner{position:absolute;top:8px;right:10px;font-size:11px;letter-spacing:.14em;
+  color:#9a8c72;text-transform:uppercase}
+.r30296 .hero{text-align:center;padding:30px 0 10px}
+.r30296 .hero h2{font-size:clamp(30px,6vw,46px);letter-spacing:.03em;color:var(--gold-light);line-height:1.1}
+.r30296 .hero p.sub{color:#cdbfa6;font-style:italic;margin:12px 0 0;font-size:17px;padding:0}
+.r30296 .rules{max-width:620px;margin:30px auto 0;text-align:left;list-style:disc;padding-left:22px}
+.r30296 .rules li{margin:0 0 11px;list-style:disc}
+.r30296 .rules strong{color:var(--gold-light);font-weight:normal}
+.r30296 .cta{display:block;margin:34px auto 0;background:linear-gradient(175deg,var(--gold-light),#b8912c);
+  color:#2a200a;border-radius:999px;padding:14px 40px;font-size:17px;letter-spacing:.09em;
+  text-transform:uppercase;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.r30296 .cta:hover{filter:brightness(1.07)}
+.r30296 .cta:disabled{background:#4a4237;color:#8d8578;box-shadow:none;filter:none}
+.r30296 .cta.secondary{background:none;border:1px solid var(--gold-dim);color:var(--gold-light);box-shadow:none}
+.r30296 .cta.secondary:hover{background:rgba(212,175,55,.1)}
+.r30296 .btnrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.r30296 .btnrow .cta{margin:0}
+.r30296 .flash{max-width:620px;margin:0 auto}
+.r30296 .flash .progress{display:flex;gap:5px;justify-content:center;margin-bottom:20px}
+.r30296 .pip{width:26px;height:4px;border-radius:2px;background:rgba(212,175,55,.25)}
+.r30296 .pip.on{background:var(--gold-light)}
+.r30296 .flashcard{padding:30px 28px 32px;min-height:300px;display:flex;flex-direction:column}
+.r30296 .flashcard .grp{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8b7d64}
+.r30296 .flashcard .rno{font-size:13px;letter-spacing:.2em;color:#9a8c72;margin-top:18px}
+.r30296 .flashcard h3{font-size:clamp(26px,5vw,36px);letter-spacing:.07em;margin:2px 0 16px}
+.r30296 .flashcard .def{font-size:17px;line-height:1.6;margin-bottom:26px}
+.r30296 .flashcard .eg{margin-top:auto;padding-top:20px;border-top:1px solid #d6cdb6;
+  font-style:italic;color:var(--ink-soft);font-size:15px}
+.r30296 .flashcard .eg b{font-style:normal;font-weight:normal;letter-spacing:.1em;
+  text-transform:uppercase;font-size:11px;color:#9a8c72;display:block;margin-bottom:4px}
+.r30296 .ladder-nav{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
+.r30296 .allten{max-width:760px;margin:0 auto}
+.r30296 .rung{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(212,175,55,.16)}
+.r30296 .rung:last-child{border-bottom:0}
+.r30296 .rung .chip{flex:none}
+.r30296 .rung .rname{letter-spacing:.09em;color:var(--gold-light);font-size:15px}
+.r30296 .rung .rdef{font-size:14px;color:#c4b69d;margin-top:2px}
+.r30296 .chip{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;
+  font-size:13px;letter-spacing:.04em;color:#2a200a;
+  background:linear-gradient(175deg,var(--gold-light),#b8912c);
+  box-shadow:0 2px 7px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.22)}
+.r30296 .felt{position:relative;border-radius:18px;padding:22px 18px;
+  background:radial-gradient(ellipse at 50% 0%,var(--baize),var(--baize-dark) 78%);
+  box-shadow:inset 0 0 0 2px rgba(212,175,55,.3),inset 0 0 60px rgba(0,0,0,.5),0 14px 34px rgba(0,0,0,.5);
+  overflow:hidden}
+.r30296 .felt::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.r30296 .felt > *{position:relative}
+.r30296 .felt-label{text-align:center;font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(212,175,55,.65);margin-bottom:16px}
+.r30296 .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:-6px 0 15px;
+  font-size:10.5px;letter-spacing:.11em;text-transform:uppercase}
+.r30296 .legend span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;
+  margin-right:6px;vertical-align:1px;background:currentColor}
+.r30296 .legend .l1{color:#f0c182}
+.r30296 .legend .l2{color:#9fcbe6}
+.r30296 .legend .l3{color:#c4b6e0}
+.r30296 .board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.r30296 .slot{border:1px dashed rgba(212,175,55,.45);border-radius:var(--radius);
+  min-height:118px;padding:9px;display:flex;flex-direction:column;text-align:left;min-width:0;
+  background:rgba(0,0,0,.14);transition:border-color .15s,background .15s}
+.r30296 .slot:hover:not(.filled){border-color:var(--gold-light);background:rgba(212,175,55,.09)}
+.r30296 .slot .sno{font-size:10px;letter-spacing:.14em;color:rgba(247,242,229,.5)}
+.r30296 .slot .sname{font-size:11.5px;letter-spacing:.035em;color:var(--gold-light);margin-top:2px;
+  line-height:1.25;overflow-wrap:anywhere}
+.r30296 .slot .placed{margin-top:auto;background:var(--cream);color:var(--ink);border-radius:6px;
+  padding:6px 7px;font-size:12.5px;line-height:1.3;box-shadow:0 3px 9px rgba(0,0,0,.4);
+  overflow-wrap:anywhere}
+.r30296 .slot.filled{border-style:solid;border-color:var(--gold-dim)}
+.r30296 .slot.g1 .sname{color:#f0c182}
+.r30296 .slot.g2 .sname{color:#9fcbe6}
+.r30296 .slot.g3 .sname{color:#c4b6e0}
+.r30296 .slot.deal .placed{animation:deal .32s ease-out}
+@keyframes deal{from{transform:translateY(-16px) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.r30296 .slot.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.r30296 .hand-label{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px}
+.r30296 .hand-label h3{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(212,175,55,.75)}
+.r30296 .hand-label span{font-size:13px;color:#b9ab93}
+.r30296 .hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px}
+.r30296 .handcard{padding:12px 13px 13px;text-align:left;display:flex;flex-direction:column;gap:5px;
+  transition:transform .13s,box-shadow .13s}
+.r30296 .handcard:hover{transform:translateY(-3px);box-shadow:0 11px 24px rgba(0,0,0,.5)}
+.r30296 .handcard .cname{font-size:16px;letter-spacing:.015em}
+.r30296 .handcard .cline{font-size:13px;color:var(--ink-soft);line-height:1.38}
+.r30296 .handcard .cwhere{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9a8c72}
+.r30296 .commitbar{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.r30296 .commitbar .cta{margin:0}
+.r30296 .counter{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:#b9ab93}
+.r30296 .scrim{position:fixed;inset:0;background:rgba(10,6,3,.72);display:grid;place-items:center;
+  padding:16px;z-index:50;overflow:auto}
+.r30296 .sheet{max-width:560px;width:100%;padding:26px 24px 24px;max-height:92vh;overflow:auto}
+.r30296 .sheet:focus{outline:none}
+.r30296 .sheet .cwhere{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9a8c72}
+.r30296 .sheet h3{font-size:27px;margin:4px 0 12px;letter-spacing:.02em}
+.r30296 .sheet .body{font-size:15.5px;line-height:1.62}
+.r30296 .sheet .visit{display:inline-block;margin:18px 0 4px;border:1px solid #c7b893;border-radius:999px;
+  padding:9px 20px;font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#6b5a33;
+  text-decoration:none;background:rgba(212,175,55,.12)}
+.r30296 .sheet .visit:hover{background:rgba(212,175,55,.26)}
+.r30296 .deal-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8c72;
+  margin:22px 0 9px;border-top:1px solid #d6cdb6;padding-top:18px}
+.r30296 .dealgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.r30296 .dealbtn{border:1px solid #cdbfa0;border-radius:7px;padding:9px 11px;text-align:left;
+  font-size:13.5px;letter-spacing:.05em;color:var(--ink);background:rgba(255,255,255,.4)}
+.r30296 .dealbtn:hover:not(:disabled){background:var(--gold);border-color:#a8841f}
+.r30296 .dealbtn small{display:block;font-size:11px;letter-spacing:0;color:#8b7d64;margin-top:2px}
+.r30296 .dealbtn:disabled{opacity:.48;background:rgba(0,0,0,.05)}
+.r30296 .sheet .close{display:block;margin:12px auto 0;padding:11px 16px;font-size:13px;
+  letter-spacing:.09em;text-transform:uppercase;color:#7a6a4c}
+.r30296 .sheet .close:hover{color:#4c4130;background:rgba(0,0,0,.05);border-radius:999px}
+.r30296 .verdict{text-align:center;padding:26px 0 6px}
+.r30296 .verdict .word{font-size:clamp(38px,9vw,70px);letter-spacing:.09em;line-height:1}
+.r30296 .verdict.bad .word{color:#e8826f}
+.r30296 .verdict.good .word{color:var(--gold-light)}
+.r30296 .verdict .score{font-size:21px;margin-top:16px;color:var(--cream)}
+.r30296 .verdict .score b{font-weight:normal;color:var(--gold-light);font-size:27px}
+.r30296 .verdict .note{color:#bcae95;margin-top:14px;font-size:15px;max-width:460px;
+  margin-left:auto;margin-right:auto}
+.r30296 .concede{display:block;margin:18px auto 0;padding:12px 18px;font-size:13px;color:#948770;
+  text-decoration:underline;text-decoration-color:#4b4235;text-underline-offset:4px}
+.r30296 .concede:hover{color:#c9bca3;text-decoration-color:#7d7161}
+.r30296 .reveal{max-width:760px;margin:0 auto}
+.r30296 .answer{padding:18px 0;border-bottom:1px solid rgba(212,175,55,.16)}
+.r30296 .answer:last-of-type{border-bottom:0}
+.r30296 .answer .head{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.r30296 .answer .rname{letter-spacing:.1em;color:var(--gold-light);font-size:15px}
+.r30296 .answer .co{font-size:19px}
+.r30296 .answer .why{font-size:15px;color:#c8bba2;margin-top:9px;line-height:1.6}
+.r30296 .closing{margin-top:26px;padding-top:20px;border-top:1px solid var(--gold-dim);
+  font-style:italic;color:#bcae95;font-size:15px}
+@media (min-width:900px){.r30296 .slot .sname{font-size:13px;letter-spacing:.07em}}
+.r30296 .coursemark{margin-top:56px;padding-top:16px;border-top:1px solid rgba(212,175,55,.12);
+  text-align:center;font-size:11px;letter-spacing:.17em;text-transform:uppercase;
+  color:rgba(247,242,229,.26)}
+@media (max-width:720px){.r30296 .board{grid-template-columns:repeat(2,1fr)}
+.r30296 .slot{min-height:104px}
+.r30296 .hand{grid-template-columns:1fr}
+.r30296 .dealgrid{grid-template-columns:1fr}
+.r30296 .sheet{padding:20px 17px}
+.r30296 .wrap{padding:14px 12px 50px}
+.r30296 .coursemark{margin-top:40px;letter-spacing:.12em}}
+@media (prefers-reduced-motion:reduce){.r30296, .r30296 *{animation:none!important;transition:none!important}}
+.r30296{min-height:100vh}
+</style>
+<div class="r30296"><div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><b>The</b> 10 Rs <b>Challenge</b></div>
+    <div class="spacer"></div>
+    <div class="meta" id="tr-meta"></div>
+    <button class="ghost hide" id="tr-btn-ladder-jump">The ladder</button>
+  </div>
+
+  <!-- START -->
+  <section id="tr-scr-start">
+    <div class="hero">
+      <h2>Ten companies.<br>Ten rungs. One deal.</h2>
+      <p class="sub">Deal each company onto its rung of the circular-economy ladder</p>
+    </div>
+    <ul class="rules">
+      <li>Ten real companies are dealt into your hand. Each one belongs on <strong>one rung</strong> of the ten-R circular-economy ladder.</li>
+      <li>Every rung takes <strong>exactly one</strong> company, and every company takes exactly one rung. Some could arguably sit on two — choose the rung that matters most to what the business actually does.</li>
+      <li>Read the card. Visit the company's website from the card if you want to. Then deal it onto a rung.</li>
+      <li>You may commit only when all ten are placed. <strong>Commit a board with a single card out of place and the whole board is swept</strong> — you will be told how many were right, but never which.</li>
+    </ul>
+    <div class="btnrow">
+      <button class="cta" id="tr-btn-study">Study the ladder first</button>
+      <button class="cta secondary" id="tr-btn-straight">Deal me in</button>
+    </div>
+  </section>
+
+  <!-- LADDER FLASHCARDS -->
+  <section id="tr-scr-ladder" class="hide">
+    <div class="flash">
+      <div class="progress" id="tr-pips"></div>
+      <div class="face flashcard" id="tr-flashcard"></div>
+      <div class="ladder-nav">
+        <button class="ghost" id="tr-fc-prev">Back</button>
+        <span class="meta" id="tr-fc-count"></span>
+        <button class="ghost" id="tr-fc-next">Next</button>
+      </div>
+      <div class="btnrow"><button class="cta secondary" id="tr-fc-done">See all ten together</button></div>
+    </div>
+  </section>
+
+  <!-- ALL TEN -->
+  <section id="tr-scr-allten" class="hide">
+    <div class="allten">
+      <div class="felt" style="padding:26px 22px">
+        <div class="felt-label">The ladder, most circular at the top</div>
+        <div id="tr-rungs"></div>
+      </div>
+      <div class="btnrow">
+        <button class="cta" id="tr-btn-to-table">To the table</button>
+        <button class="cta secondary" id="tr-btn-reflash">Go through them one by one</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section id="tr-scr-table" class="hide">
+    <div class="felt">
+      <div class="felt-label">Place one company on every rung</div>
+      <div class="legend" id="tr-legend"></div>
+      <div class="board" id="tr-board"></div>
+    </div>
+    <div class="hand-label">
+      <h3>Your hand</h3><span id="tr-handnote"></span>
+    </div>
+    <div class="hand" id="tr-hand"></div>
+    <div class="commitbar">
+      <span class="counter" id="tr-counter"></span>
+      <button class="cta" id="tr-btn-commit">Commit the board</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="tr-scr-result" class="hide">
+    <div class="verdict" id="tr-verdict" aria-live="polite"></div>
+    <div class="btnrow" id="tr-result-actions"></div>
+    <button class="concede hide" id="tr-btn-concede">I am stuck — show me the answers</button>
+  </section>
+
+  <!-- REVEAL -->
+  <section id="tr-scr-reveal" class="hide">
+    <div class="reveal">
+      <div class="verdict good" style="padding-bottom:22px"><div class="word" id="tr-reveal-word"></div></div>
+      <div id="tr-answers"></div>
+      <div class="closing" id="tr-closing"></div>
+      <div class="btnrow">
+        <button class="cta secondary" id="tr-btn-again">Play again from scratch</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="coursemark">30296 &nbsp;|&nbsp; Global Sustainability Strategy</footer>
+
+</div>
+
+<div class="scrim hide" id="tr-scrim">
+  <div class="face sheet" id="tr-sheet" role="dialog" aria-modal="true" tabindex="-1"></div>
+</div>
+</div><!-- /.r30296 -->
+
+<script>
+"use strict";
+const RS = [{"id": "R0", "name": "REFUSE", "def": "Make the product redundant. Abandon its function altogether, or deliver the same function with a radically different product.", "eg": "Selling a solid soap bar so that the bottle is never made in the first place.", "group": "Smarter product use and manufacture"}, {"id": "R1", "name": "RETHINK", "def": "Make product use more intensive. Share it between users, make it multi-functional, or design it so that it stays in service far longer than its rivals.", "eg": "A car club where one vehicle serves thirty households instead of thirty vehicles serving thirty.", "group": "Smarter product use and manufacture"}, {"id": "R2", "name": "REDUCE", "def": "Consume fewer materials or less energy in making and using the same product. The product is unchanged; the process behind it is leaner.", "eg": "Re-engineering a production step so it draws a tenth of the water it used to.", "group": "Smarter product use and manufacture"}, {"id": "R3", "name": "REUSE", "def": "A discarded product that is still in good condition is used again, for the same purpose, by another user.", "eg": "A deposit bottle that goes back to the filler, is washed, and is filled again.", "group": "Extend the lifespan of the product and its parts"}, {"id": "R4", "name": "REPAIR", "def": "Fix a defective product so that it can be used again in its original function. The product that comes out is the product that went in.", "eg": "Re-soling a worn pair of boots rather than replacing them.", "group": "Extend the lifespan of the product and its parts"}, {"id": "R5", "name": "REFURBISH", "def": "Restore an old product and bring it back up to standard, so that it can be sold and used again as a working product.", "eg": "Cleaning, testing and grading used equipment before putting it back on the market.", "group": "Extend the lifespan of the product and its parts"}, {"id": "R6", "name": "REMANUFACTURE", "def": "Use parts of a discarded product in a new product with the SAME function. The old product is dismantled; its parts live on doing the same job.", "eg": "Building a new engine out of the sound components of several worn ones.", "group": "Extend the lifespan of the product and its parts"}, {"id": "R7", "name": "REPURPOSE", "def": "Use a discarded product or its parts in a new product with a DIFFERENT function. The parts survive; the purpose does not.", "eg": "Turning a decommissioned shipping container into a shop.", "group": "Extend the lifespan of the product and its parts"}, {"id": "R8", "name": "RECYCLING", "def": "Process the materials to obtain the same or a lower grade of material. The product is gone; the substance it was made of goes back to industry.", "eg": "Melting collected scrap metal into new billets.", "group": "Useful application of materials"}, {"id": "R9", "name": "RECOVER", "def": "Burn what is left, capturing the energy. The least circular rung: nothing material comes back, only heat and power.", "eg": "Turning the unsortable fraction of waste into a fuel for a cement kiln.", "group": "Useful application of materials"}];
+const CARDS = [{"id": "zws", "name": "Zero Waste Store", "where": "United States, online", "line": "Household goods sold without any plastic around them", "body": "An online shop whose entire catalogue is household and personal-care goods that arrive with no plastic packaging at all: soap and shampoo as solid bars rather than bottles, detergent as pressed sheets, bamboo brushes, compostable wraps. Over a thousand lines, some made in house, the rest bought in from plastic-free suppliers. Every order ships plastic-free.", "url": "https://zerowastestore.com/"}, {"id": "fairphone", "name": "Fairphone", "where": "Amsterdam, Netherlands", "line": "A smartphone built from parts the owner can swap out", "body": "A phone maker whose handsets are assembled from modules an owner can take out and change: screen, battery, camera, port. Spare parts are sold openly to anyone, software support runs years past the industry norm, and there is a trade-in scheme for old devices and a rewards club for owners who hold on to theirs.", "url": "https://www.fairphone.com/"}, {"id": "levis", "name": "Levi's Water<Less", "where": "United States", "line": "The same jeans, made with a fraction of the water", "body": "A denim maker that reworked the finishing stage of production — the stonewashing and softening that gives jeans their look — so that it draws far less water: ozone gas in place of detergent, tumbling with bottle caps in place of fabric softener, and more than twenty other techniques. By 2019 the methods covered 69% of the company's bottoms, and it published them for twenty competitors to copy.", "url": "https://www.levistrauss.com/how-we-do-it/water-less/"}, {"id": "loop", "name": "Loop", "where": "Launched by TerraCycle, now in several countries", "line": "Groceries in containers that go back and come round again", "body": "A shopping platform where food, cleaning and personal-care products arrive in durable glass, steel and heavy plastic containers instead of disposable packs. The shopper pays a deposit, returns the empties through a collection or a shop drop-off point, and the containers are cleaned and filled once more. Brands design their own containers; the platform tests each for durability and cleanability before approving it.", "url": "https://exploreloop.com/"}, {"id": "kintsugi", "name": "Kintsugi Labo Japan", "where": "Japan", "line": "Broken pottery mended by hand, with gold along the cracks", "body": "A studio that takes in broken Japanese pottery from its partners, glues the pieces back with natural urushi lacquer in the traditional way, and finishes the seams in 24-karat gold, silver or coloured lacquer. Each vessel takes several months in the hands of a lacquer artist, and each one is sold once.", "url": "https://kintsugilabo.com/"}, {"id": "lgb", "name": "LostGolfBalls.com", "where": "United States", "line": "Balls fished out of course ponds and put back on sale", "body": "An operation that sends divers into the ponds, lakes and mud traps of American golf courses, then washes what it finds in its own cleaning process, dries it, and sorts it by make, model and condition. Balls are graded and priced by grade — a dozen premium balls for roughly half the price of new — with a separate line that is stripped and repainted before sale.", "url": "https://www.lostgolfballs.com/"}, {"id": "oneoff", "name": "1/Off Paris", "where": "Paris and Amsterdam", "line": "Old designer clothes taken apart and sewn into new ones", "body": "A studio that buys pre-owned designer and vintage clothing, chosen for its fabric, and unpicks the garments. The panels are then cut and spliced by hand into new one-of-a-kind blazers, trousers, shirts and jackets, each made only once and sold online and at the studio's own pop-up.", "url": "https://www.1offparis.com/"}, {"id": "plane", "name": "Plane Industries", "where": "Wiltshire, United Kingdom", "line": "Retired airliners cut up into furniture", "body": "A workshop in the west of England that buys parts of decommissioned aircraft — engine cowlings, undercarriage wheels, fuselage panels, cabin windows — and cuts, polishes and fits them into chairs, coffee tables, clocks, drinks cabinets and wall pieces, made to order for homes and offices.", "url": "https://www.planeindustries.com/"}, {"id": "bioelektra", "name": "Bioelektra", "where": "Wierzbica, Poland", "line": "Mixed household waste sterilised and pulled apart into materials", "body": "A plant that takes in unsorted municipal waste — the ordinary mixed bin — and sterilises it without burning and without odour, then separates the sterilised mass into its fractions: organic matter fit for agriculture, glass, metals, plastics and cellulose. Capacity is 150,000 tonnes a year, and the plant aims to send no more than a tenth of what arrives to landfill.", "url": "https://bioelektra.com/en/"}, {"id": "paprec", "name": "Paprec", "where": "France, 750 sites", "line": "Industrial-scale waste handling, and fuel made from what is left", "body": "A French group handling around 20 million tonnes of waste a year for 70,000 industrial clients and more than 1,500 local authorities, across wood, construction debris, scrap metal, paper, batteries, electronics, plastics, end-of-life vehicles and glass. Among its businesses are plants that turn the fraction no sorting line can separate into a solid fuel burned in kilns and power stations, and an organic arm that treats biodegradable waste.", "url": "https://www.paprec.com/fr/"}];
+const SECRET = JSON.parse(new TextDecoder().decode(
+  Uint8Array.from(atob("eyJrZXkiOiB7Inp3cyI6ICJSMCIsICJmYWlycGhvbmUiOiAiUjEiLCAibGV2aXMiOiAiUjIiLCAibG9vcCI6ICJSMyIsICJraW50c3VnaSI6ICJSNCIsICJsZ2IiOiAiUjUiLCAib25lb2ZmIjogIlI2IiwgInBsYW5lIjogIlI3IiwgImJpb2VsZWt0cmEiOiAiUjgiLCAicGFwcmVjIjogIlI5In0sICJ3aHkiOiB7Inp3cyI6ICJOb3RoaW5nIGhlcmUgaXMgYmVpbmcgcHJvY2Vzc2VkLCBtZW5kZWQgb3Igc2VudCBiYWNrLiBUaGUgYm90dGxlLCB0aGUgc2FjaGV0IGFuZCB0aGUgc2hyaW5rLXdyYXAgYXJlIHNpbXBseSBuZXZlciBtYWRlLCBzbyB0aGUgd2FzdGUgbmV2ZXIgZXhpc3RzIHRvIGJlIGRlYWx0IHdpdGguIFRoYXQgaXMgdGhlIHRvcCBydW5nOiB0aGUgbW9zdCBjaXJjdWxhciBtb3ZlIGF2YWlsYWJsZSBpcyB0byBtYWtlIHRoZSB0aGluZyB1bm5lY2Vzc2FyeS4iLCAiZmFpcnBob25lIjogIlRoZSB0ZW1wdGluZyBhbnN3ZXIgaXMgb25lIHJ1bmcgbG93ZXIsIGFuZCBGYWlycGhvbmUncyBvd24gaG9tZXBhZ2UgZW5jb3VyYWdlcyBpdC4gQnV0IHRoZSBjb21wYW55IGRvZXMgbm90IHJ1biBhIG1lbmRpbmcgc2VydmljZTogaXQgc2VsbHMgYSBwcm9kdWN0IGRlc2lnbmVkIGZyb20gdGhlIG91dHNldCB0byBkZWZlYXQgdGhlIHR3by15ZWFyIHJlcGxhY2VtZW50IGN5Y2xlIOKAlCBsb25nZXIgc2VydmljZSBsaWZlLCBpbnRlbnNpZmllZCB1c2UsIHBhcnRzIHNvbGQgdG8gd2hvZXZlciB3YW50cyB0aGVtLiBUaGF0IGlzIGEgcmV0aGlua2luZyBvZiB3aGF0IGEgcGhvbmUgaXMgYW5kIGhvdyBpdCBlYXJucyBtb25leSwgbm90IGFuIGFmdGVyLXRoZS1mYWN0IGZpeC4gVGhlIHJ1bmcgYmVsb3cgYmVsb25ncyB0byBhIGJ1c2luZXNzIHRoYXQgZ2VudWluZWx5IGRvZXMgbm90aGluZyBidXQgbWVuZC4iLCAibGV2aXMiOiAiVGhlIGplYW5zIHRoYXQgY29tZSBvdXQgYXJlIHRoZSBzYW1lIGplYW5zLiBOb3RoaW5nIGFib3V0IHRoZSBwcm9kdWN0LCBpdHMgb3duZXJzaGlwIG9yIGl0cyBlbmQgb2YgbGlmZSBoYXMgY2hhbmdlZCDigJQgb25seSB0aGUgcXVhbnRpdHkgb2YgcmVzb3VyY2UgY29uc3VtZWQgdG8gcHJvZHVjZSBpdC4gVGhhdCBpcyBlZmZpY2llbmN5IHdpdGhpbiB0aGUgZXhpc3RpbmcgbW9kZWwsIHdoaWNoIGlzIGV4YWN0bHkgd2hhdCB0aGlzIHJ1bmcgZGVzY3JpYmVzLCBhbmQgYWxzbyB3aHkgaXQgc2l0cyBiZWxvdyB0aGUgdHdvIGFib3ZlIGl0LiIsICJsb29wIjogIlRoZSBjb250YWluZXIgaXMgbm90IGJyb2tlbiwgbm90IGFsdGVyZWQgYW5kIG5vdCBtZWx0ZWQgZG93bi4gSXQgY29tZXMgYmFjayBpbiBnb29kIGNvbmRpdGlvbiBhbmQgZG9lcyB0aGUgaWRlbnRpY2FsIGpvYiBmb3IgdGhlIG5leHQgY3VzdG9tZXIuIE5vdGUgd2hhdCBpcyBjaXJjdWxhdGluZzogdGhlIHBhY2thZ2luZywgbm90IHRoZSBzaGFtcG9vLiBUaGF0IGlzIHRoZSBjbGVhbmVzdCBleGFtcGxlIG9uIHRoZSBib2FyZCBvZiBhIHByb2R1Y3QgdXNlZCBhZ2FpbiwgYXMgaXQgaXMsIGZvciBpdHMgb3JpZ2luYWwgcHVycG9zZS4iLCAia2ludHN1Z2kiOiAiQSBib3dsIGdvZXMgaW4gYnJva2VuIGFuZCB0aGUgc2FtZSBib3dsIGNvbWVzIG91dCB3aG9sZSwgZG9pbmcgd2hhdCBib3dscyBkby4gTm8gcGFydHMgYXJlIGhhcnZlc3RlZCwgbm8gbWF0ZXJpYWwgaXMgcmVwcm9jZXNzZWQsIG5vIG5ldyBmdW5jdGlvbiBpcyBpbnZlbnRlZC4gVGhlIGdvbGQgc2VhbSBtYWtlcyBpdCBiZWF1dGlmdWwsIGJ1dCBpdCBkb2VzIG5vdCBjaGFuZ2UgdGhlIGNhdGVnb3J5OiB0aGlzIGlzIHRoZSBkZWZlY3RpdmUgcHJvZHVjdCByZXN0b3JlZCB0byBpdHMgb3JpZ2luYWwgZnVuY3Rpb24sIGFuZCBub3RoaW5nIGVsc2Ugb24gdGhlIGJvYXJkIGlzLiIsICJsZ2IiOiAiRWFjaCBiYWxsIGlzIGNsZWFuZWQsIGluc3BlY3RlZCwgZ3JhZGVkIGFuZCBicm91Z2h0IGJhY2sgdXAgdG8gYSBzYWxlYWJsZSBzdGFuZGFyZCBiZWZvcmUgaXQgcmV0dXJucyB0byB0aGUgbWFya2V0LiBUaGF0IHJlc3RvcmluZy10by1zdGFuZGFyZCBzdGVwIGlzIHdoYXQgc2VwYXJhdGVzIHRoaXMgcnVuZyBmcm9tIHRoZSBvbmUgYWJvdmUgaXQ6IHRoZSBiYWxsIHdhcyBub3QgYnJva2VuIGFuZCBkaWQgbm90IG5lZWQgbWVuZGluZywgYnV0IGl0IGRpZCBuZWVkIGJyaW5naW5nIGJhY2sgdXAgdG8gY29uZGl0aW9uIGJlZm9yZSBhbnlvbmUgd291bGQgYnV5IGl0LiIsICJvbmVvZmYiOiAiVGhlIGdhcm1lbnRzIHRoYXQgZ28gaW4gYXJlIGRpc21hbnRsZWQsIGFuZCB0aGVpciBwYXJ0cyBhcmUgYnVpbHQgaW50byBuZXcgZ2FybWVudHMuIENydWNpYWxseSwgdGhlIGZ1bmN0aW9uIGRvZXMgbm90IGNoYW5nZTogY2xvdGggdGhhdCBjbG90aGVkIHNvbWVib2R5IGlzIGNsb3RoaW5nIHNvbWVib2R5IGFnYWluLiBQYXJ0cyBvZiBhIGRpc2NhcmRlZCBwcm9kdWN0IHNlcnZpbmcgaW4gYSBuZXcgcHJvZHVjdCB3aXRoIHRoZSBzYW1lIGZ1bmN0aW9uIGlzIHByZWNpc2VseSB0aGlzIHJ1bmcg4oCUIGFuZCB0aGUgZGlzdGluY3Rpb24gZnJvbSB0aGUgcnVuZyBiZWxvdyBpcyBmdW5jdGlvbiwgbm90IGNyYWZ0c21hbnNoaXAuIiwgInBsYW5lIjogIlRoZSBwYXJ0cyBzdXJ2aXZlIGFsbW9zdCB1bnRvdWNoZWQ7IHdoYXQgZGlzYXBwZWFycyBpcyB0aGUgcHVycG9zZS4gQSBjb3dsaW5nIHRoYXQgdXNlZCB0byBzaHJvdWQgYSBqZXQgZW5naW5lIG5vdyBob2xkcyBhIHNlYXRlZCBwZXJzb24uIENvbXBhcmUgdGhpcyB3aXRoIHRoZSBydW5nIGFib3ZlLCB3aGVyZSBvbGQgcGFydHMgZ28gb24gZG9pbmcgdGhlIHNhbWUgam9iOiBoZXJlIHRoZSBmdW5jdGlvbiBpcyBhYmFuZG9uZWQgZW50aXJlbHksIHdoaWNoIHB1dHMgdGhpcyBvbmUgcnVuZyBsb3dlciBvbiB0aGUgbGFkZGVyLiIsICJiaW9lbGVrdHJhIjogIk5vIHByb2R1Y3Qgc3Vydml2ZXMgdGhpcyBwcm9jZXNzOyBub3RoaW5nIGNvbWVzIG91dCB0aGF0IGFueW9uZSBjb3VsZCB1c2UgYWdhaW4gYXMgYW4gb2JqZWN0LiBXaGF0IGNvbWVzIG91dCBpcyBzdWJzdGFuY2Ug4oCUIGdsYXNzLCBtZXRhbCwgcG9seW1lciwgb3JnYW5pYyBtYXR0ZXIg4oCUIHNlbnQgYmFjayB0byBpbmR1c3RyeSBhcyBmZWVkc3RvY2suIFRoYXQgaXMgdGhlIGRlZmluaXRpb24gb2YgdGhpcyBydW5nLCBhbmQgaXQgaXMgd2h5IGl0IHNpdHMgc28gbmVhciB0aGUgYm90dG9tIGRlc3BpdGUgdGhlIGltcHJlc3NpdmUgdG9ubmFnZXMuIiwgInBhcHJlYyI6ICJUaGlzIGlzIHRoZSBoYXJkZXN0IGNhbGwgb24gdGhlIGJvYXJkLCBhbmQgdGhlIG9uZSB0byBhcmd1ZSBhYm91dCBhZnRlcndhcmRzOiBQYXByZWMgZGVzY3JpYmVzIGl0c2VsZiBhcyBGcmFuY2UncyByZWN5Y2xpbmcgbGVhZGVyLCBhbmQgb24gaXRzIG93biB2b2x1bWVzIHRoYXQgaXMgZmFpci4gSXQgbGFuZHMgaGVyZSBiZWNhdXNlIG9mIHR3byB0aGluZ3MuIFRoZSBmaXJzdCBpcyB0aGUgcnVsZSB0aGF0IGVhY2ggcnVuZyB0YWtlcyBleGFjdGx5IG9uZSBjb21wYW55LCBhbmQgdGhlIHJ1bmcgYWJvdmUgaXMgaGVsZCBieSBhIHBsYW50IHRoYXQgZG9lcyBub3RoaW5nIGJ1dCBwdWxsIG1hdGVyaWFscyBvdXQgb2YgbWl4ZWQgd2FzdGUuIFRoZSBzZWNvbmQgaXMgdGhhdCBQYXByZWMgb3BlcmF0ZXMgYXQgdGhlIGVuZCBvZiB0aGUgbGluZSB0aGF0IG5vYm9keSBlbHNlIG9uIHRoaXMgYm9hcmQgcmVhY2hlczogdGhlIHJlc2lkdWUgdGhhdCBjYW5ub3QgYmUgc29ydGVkIGludG8gYW55IG1hdGVyaWFsIGF0IGFsbCwgd2hpY2ggaXQgY29udmVydHMgaW50byBmdWVsIHRvIGJlIGJ1cm5lZCBmb3IgZW5lcmd5LiBTb21lYm9keSBoYXMgdG8gb2NjdXB5IHRoZSBib3R0b20gcnVuZywgYW5kIG9ubHkgb25lIG9mIHRoZXNlIHRlbiBjb21wYW5pZXMgaXMgaW4gdGhhdCBidXNpbmVzcy4ifSwgImNsb3NpbmciOiAiVHdvIG9mIHRoZXNlIGNvdWxkIHNpdCBvbiBtb3JlIHRoYW4gb25lIHJ1bmcg4oCUIGEgcG9pbnQgd29ydGggYXJndWluZyBvdmVyIHJhdGhlciB0aGFuIG1lbW9yaXNpbmcuIFRoZSBydWxlIHRoYXQgZWFjaCBydW5nIHRha2VzIGV4YWN0bHkgb25lIGNvbXBhbnkgaXMgd2hhdCBmb3JjZXMgdGhlIGRlY2lzaW9uLCBhbmQgdGhlIGRlY2lzaW9uIGlzIHRoZSBleGVyY2lzZS4gU291cmNlIGZvciB0aGUgbGFkZGVyOiBQb3R0aW5nLCBIZWtrZXJ0LCBXb3JyZWxsICYgSGFuZW1hYWlqZXIgKDIwMTcpLCBhcyB1c2VkIGluIHRoZSBjb3Vyc2Ugc2xpZGVzLiJ9"), ch => ch.charCodeAt(0))));
+const KEY = SECRET.key, WHY = SECRET.why;
+
+const GROUPS = {};
+RS.forEach(r => { GROUPS[r.group] = GROUPS[r.group] || Object.keys(GROUPS).length + 1; });
+
+const STORE = "tenrs_v1";
+let stats = {rounds:0, best:0, solved:false, conceded:false};
+try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && typeof s === "object") Object.assign(stats, s); } catch (e) {}
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(stats)); } catch (e) {} }
+
+// board[rungId] = cardId | null
+let board = {}, fcIndex = 0, lastResult = null;
+function emptyBoard(){ board = {}; RS.forEach(r => board[r.id] = null); }
+emptyBoard();
+
+const $ = id => document.getElementById("tr-" + id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cardById = id => CARDS.find(c => c.id === id);
+const rungById = id => RS.find(r => r.id === id);
+const placedIds = () => Object.values(board).filter(Boolean);
+const inHand = () => CARDS.filter(c => !placedIds().includes(c.id));
+
+const SCREENS = ["scr-start","scr-ladder","scr-allten","scr-table","scr-result","scr-reveal"];
+function show(id){
+  SCREENS.forEach(s => $(s).classList.toggle("hide", s !== id));
+  $("btn-ladder-jump").classList.toggle("hide", id !== "scr-table");
+  window.scrollTo(0, 0);
+}
+
+function renderMeta(){
+  const bits = [];
+  if (stats.rounds) bits.push(stats.rounds === 1 ? "1 deal" : stats.rounds + " deals");
+  if (stats.solved) bits.push("solved");
+  else if (stats.best) bits.push("best " + stats.best + "/10");
+  $("meta").textContent = bits.join("  ·  ");
+}
+
+/* ---------- flashcards ---------- */
+function renderFlash(){
+  const r = RS[fcIndex];
+  $("flashcard").innerHTML =
+    '<div class="grp">' + esc(r.group) + '</div>' +
+    '<div class="rno">' + esc(r.id) + '</div>' +
+    '<h3>' + esc(r.name) + '</h3>' +
+    '<div class="def">' + esc(r.def) + '</div>' +
+    '<div class="eg"><b>For instance</b>' + esc(r.eg) + '</div>';
+  $("pips").innerHTML = RS.map((_, i) => '<span class="pip' + (i <= fcIndex ? " on" : "") + '"></span>').join("");
+  $("fc-count").textContent = (fcIndex + 1) + " of " + RS.length;
+  $("fc-prev").disabled = fcIndex === 0;
+  $("fc-next").textContent = fcIndex === RS.length - 1 ? "Finish" : "Next";
+}
+$("fc-prev").onclick = () => { if (fcIndex > 0) { fcIndex--; renderFlash(); } };
+$("fc-next").onclick = () => {
+  if (fcIndex < RS.length - 1) { fcIndex++; renderFlash(); } else { renderAllTen(); show("scr-allten"); }
+};
+$("fc-done").onclick = () => { renderAllTen(); show("scr-allten"); };
+
+function renderAllTen(){
+  $("rungs").innerHTML = RS.map(r =>
+    '<div class="rung"><div class="chip">' + esc(r.id) + '</div><div>' +
+    '<div class="rname">' + esc(r.name) + '</div>' +
+    '<div class="rdef">' + esc(r.def) + '</div></div></div>').join("");
+}
+
+/* ---------- the table ---------- */
+function renderTable(){
+  $("legend").innerHTML = Object.keys(GROUPS).map(g =>
+    '<span class="l' + GROUPS[g] + '">' + esc(g) + '</span>').join("");
+  $("board").innerHTML = RS.map(r => {
+    const cid = board[r.id], c = cid ? cardById(cid) : null;
+    return '<button class="slot g' + GROUPS[r.group] + (c ? " filled" : "") + '" data-rung="' + r.id + '">' +
+      '<span class="sno">' + esc(r.id) + '</span>' +
+      '<span class="sname">' + esc(r.name) + '</span>' +
+      (c ? '<span class="placed">' + esc(c.name) + '</span>' : "") +
+      '</button>';
+  }).join("");
+  [].forEach.call($("board").querySelectorAll(".slot"), el => {
+    el.onclick = () => {
+      const rid = el.dataset.rung;
+      if (board[rid]) openSheet(board[rid]); else openRungSheet(rid);
+    };
+  });
+
+  const hand = inHand();
+  $("hand").innerHTML = hand.map(c =>
+    '<button class="face handcard" data-card="' + c.id + '">' +
+      '<span class="cname">' + esc(c.name) + '</span>' +
+      '<span class="cline">' + esc(c.line) + '</span>' +
+      '<span class="cwhere">' + esc(c.where) + '</span>' +
+    '</button>').join("");
+  [].forEach.call($("hand").querySelectorAll(".handcard"), el => {
+    el.onclick = () => openSheet(el.dataset.card);
+  });
+
+  $("handnote").textContent = hand.length ? "tap a card to read it and deal it" : "the hand is empty";
+  const n = placedIds().length;
+  $("counter").textContent = n + " of 10 placed";
+  $("btn-commit").disabled = n < 10;
+}
+
+/* ---------- modal ---------- */
+let lastFocus = null;
+function closeSheet(){
+  $("scrim").classList.add("hide");
+  document.removeEventListener("keydown", escClose);
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+function escClose(e){ if (e.key === "Escape") closeSheet(); }
+function openScrim(html){
+  lastFocus = document.activeElement;
+  $("sheet").innerHTML = html;
+  $("scrim").classList.remove("hide");
+  document.addEventListener("keydown", escClose);
+  $("sheet").scrollTop = 0;
+  $("sheet").focus();
+}
+$("scrim").onclick = e => { if (e.target === $("scrim")) closeSheet(); };
+
+function openSheet(cardId){
+  const c = cardById(cardId);
+  const here = RS.find(r => board[r.id] === cardId);
+  openScrim(
+    '<div class="corner">' + (here ? esc(here.id) + " " + esc(here.name) : "in hand") + '</div>' +
+    '<div class="cwhere">' + esc(c.where) + '</div>' +
+    '<h3>' + esc(c.name) + '</h3>' +
+    '<div class="body">' + esc(c.body) + '</div>' +
+    '<a class="visit" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">Visit the website &#8599;</a>' +
+    '<div class="deal-label">' + (here ? "Move it to" : "Deal it onto") + '</div>' +
+    '<div class="dealgrid">' + RS.map(r => {
+      const occ = board[r.id], occC = occ && occ !== cardId ? cardById(occ) : null;
+      const isHere = board[r.id] === cardId;
+      return '<button class="dealbtn" data-to="' + r.id + '"' + (occC || isHere ? " disabled" : "") + '>' +
+        esc(r.id) + ' &nbsp;' + esc(r.name) +
+        (occC ? '<small>held by ' + esc(occC.name) + '</small>' : isHere ? '<small>it is already here</small>' : "") +
+        '</button>';
+    }).join("") + '</div>' +
+    (here ? '<button class="close" data-pull="1">Take it back into the hand</button>' : "") +
+    '<button class="close" data-x="1">Back to the table</button>'
+  );
+  wireSheet(cardId);
+}
+
+function openRungSheet(rungId){
+  const r = rungById(rungId), hand = inHand();
+  openScrim(
+    '<div class="corner">' + esc(r.id) + '</div>' +
+    '<div class="cwhere">' + esc(r.group) + '</div>' +
+    '<h3>' + esc(r.name) + '</h3>' +
+    '<div class="body">' + esc(r.def) + '</div>' +
+    '<div class="deal-label">' + (hand.length ? "Which company belongs here?" : "The hand is empty") + '</div>' +
+    '<div class="dealgrid">' + hand.map(c =>
+      '<button class="dealbtn" data-put="' + c.id + '">' + esc(c.name) +
+      '<small>' + esc(c.line) + '</small></button>').join("") + '</div>' +
+    '<button class="close" data-x="1">Back to the table</button>'
+  );
+  [].forEach.call($("sheet").querySelectorAll("[data-put]"), el => {
+    el.onclick = () => { place(el.dataset.put, rungId); closeSheet(); };
+  });
+  [].forEach.call($("sheet").querySelectorAll("[data-x]"), el => { el.onclick = closeSheet; });
+}
+
+function wireSheet(cardId){
+  [].forEach.call($("sheet").querySelectorAll("[data-to]"), el => {
+    el.onclick = () => { place(cardId, el.dataset.to); closeSheet(); };
+  });
+  [].forEach.call($("sheet").querySelectorAll("[data-pull]"), el => {
+    el.onclick = () => {
+      RS.forEach(r => { if (board[r.id] === cardId) board[r.id] = null; });
+      renderTable(); closeSheet();
+    };
+  });
+  [].forEach.call($("sheet").querySelectorAll("[data-x]"), el => { el.onclick = closeSheet; });
+}
+
+function place(cardId, rungId){
+  if (board[rungId] && board[rungId] !== cardId) return;
+  RS.forEach(r => { if (board[r.id] === cardId) board[r.id] = null; });
+  board[rungId] = cardId;
+  renderTable();
+  const el = $("board").querySelector('[data-rung="' + rungId + '"]');
+  if (el) { el.classList.add("deal"); setTimeout(() => el.classList.remove("deal"), 340); }
+}
+
+/* ---------- commit ---------- */
+$("btn-commit").onclick = () => {
+  if (placedIds().length < 10) return;
+  const right = RS.filter(r => KEY[board[r.id]] === r.id).length;
+  stats.rounds += 1;
+  stats.best = Math.max(stats.best, right);
+  lastResult = {right: right, placement: Object.assign({}, board)};
+  if (right === 10) { stats.solved = true; save(); renderVerdict(true, right); }
+  else { save(); renderVerdict(false, right); emptyBoard(); }
+  renderMeta();
+  show("scr-result");
+};
+
+function renderVerdict(won, right){
+  const v = $("verdict");
+  v.className = "verdict " + (won ? "good" : "bad");
+  if (won) {
+    v.innerHTML = '<div class="word">Perfect board</div>' +
+      '<div class="score">All ten rungs correct, on deal <b>' + stats.rounds + '</b></div>' +
+      '<div class="note">Now the part that matters: why each company sits where it does, and which two you could argue about.</div>';
+    $("result-actions").innerHTML = '<button class="cta" id="tr-go-reveal">See the reasoning</button>';
+    $("go-reveal").onclick = () => { renderReveal(true); show("scr-reveal"); };
+    $("btn-concede").classList.add("hide");
+  } else {
+    v.innerHTML = '<div class="word">Swept</div>' +
+      '<div class="score"><b>' + right + '</b> of the ten rungs were right</div>' +
+      '<div class="note">The board is cleared. You are not told which ones — go back to the cards, and to the websites, before you deal again.</div>';
+    $("result-actions").innerHTML =
+      '<button class="cta" id="tr-go-again">Deal again</button>' +
+      '<button class="cta secondary" id="tr-go-ladder">Study the ladder</button>';
+    $("go-again").onclick = () => { renderTable(); show("scr-table"); };
+    $("go-ladder").onclick = () => { fcIndex = 0; renderFlash(); show("scr-ladder"); };
+    $("btn-concede").classList.toggle("hide", stats.rounds < 3);
+  }
+}
+
+$("btn-concede").onclick = () => {
+  stats.conceded = true; save();
+  renderReveal(false);
+  show("scr-reveal");
+};
+
+/* ---------- reveal ---------- */
+function renderReveal(won){
+  $("reveal-word").textContent = won ? "The reasoning" : "The answers";
+  $("answers").innerHTML = RS.map(r => {
+    const c = CARDS.find(x => KEY[x.id] === r.id);
+    return '<div class="answer"><div class="head">' +
+      '<span class="chip">' + esc(r.id) + '</span>' +
+      '<span class="rname">' + esc(r.name) + '</span>' +
+      '<span class="co">' + esc(c.name) + '</span>' +
+      '</div><div class="why">' + esc(WHY[c.id]) + '</div></div>';
+  }).join("");
+  $("closing").textContent = SECRET.closing;
+}
+
+$("btn-again").onclick = () => {
+  emptyBoard(); lastResult = null;
+  renderTable(); show("scr-table");
+};
+
+/* ---------- entry ---------- */
+$("btn-study").onclick = () => { fcIndex = 0; renderFlash(); show("scr-ladder"); };
+$("btn-straight").onclick = () => { renderTable(); show("scr-table"); };
+$("btn-ladder-jump").onclick = () => { renderAllTen(); show("scr-allten"); };
+$("btn-to-table").onclick = () => { renderTable(); show("scr-table"); };
+$("btn-reflash").onclick = () => { fcIndex = 0; renderFlash(); show("scr-ladder"); };
+
+renderMeta();
+show("scr-start");
+</script>
+</body>
+</html>
